@@ -1,0 +1,142 @@
+.services {
+  background: var(--bg-soft);
+  padding-top: 0;
+}
+
+.services-banner {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  align-items: center;
+  padding: 56px;
+  border-radius: 20px;
+  background: var(--panel);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .services-banner {
+  border: 1px solid var(--line);
+}
+
+.banner-loops {
+  top: 18px;
+  left: 18px;
+  width: 96px;
+  opacity: 0.9;
+}
+
+.banner-ball {
+  left: 38%;
+  bottom: 24px;
+  width: 56px;
+}
+
+.banner-left {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 24px;
+}
+
+.banner-left h2 {
+  display: flex;
+  flex-direction: column;
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #e5e7eb;
+}
+
+.banner-arrow {
+  width: 120px;
+  flex-shrink: 0;
+  margin-top: 40px;
+}
+
+.banner-list li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.banner-list button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border: none;
+  background: none;
+  text-align: left;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+  transition: color 0.2s ease;
+}
+
+.banner-list button:hover,
+.banner-list .is-active button {
+  color: #ffffff;
+}
+
+.item-arrow {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.banner-list .is-active .item-arrow {
+  opacity: 1;
+  color: var(--accent);
+}
+
+.banner-list p {
+  padding: 0 40px 18px 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+@media (max-width: 1023px) {
+  .services-banner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 48px 40px;
+  }
+  .banner-ball {
+    left: auto;
+    right: 24px;
+    bottom: auto;
+    top: 24px;
+  }
+}
+
+@media (max-width: 767px) {
+  .services-banner {
+    padding: 56px 22px 28px;
+    border-radius: 16px;
+  }
+  .banner-left h2 {
+    font-size: 1.85rem;
+  }
+  .banner-arrow {
+    width: 80px;
+    margin-top: 24px;
+  }
+  .banner-ball {
+    width: 42px;
+  }
+  .banner-list button {
+    font-size: 1.02rem;
+  }
+  .banner-list p {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .banner-arrow {
+    display: none;
+  }
+}

@@ -1,0 +1,126 @@
+.about {
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 64px;
+}
+
+/* Asymmetric collage: tall photo left, two stacked photos right */
+.about-collage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.about-collage img {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.collage-tall {
+  height: 300px;
+  margin-top: 40px;
+}
+
+.collage-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.collage-top {
+  height: 240px;
+}
+
+.collage-bottom {
+  height: 130px;
+}
+
+.about-semi {
+  width: 18px;
+  top: -22px;
+  left: 44%;
+}
+
+.about-leaf {
+  width: 22px;
+  top: -16px;
+  right: -40px;
+}
+
+.about-burst {
+  width: 76px;
+  left: -28px;
+  bottom: -18px;
+  z-index: 1;
+}
+
+.about-grid-deco {
+  width: 120px;
+  top: 56px;
+  right: max(24px, calc((100vw - 1200px) / 2 + 24px));
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.about-text p {
+  margin-top: 20px;
+  max-width: 520px;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--text-2);
+}
+
+@media (max-width: 1023px) {
+  .about-inner {
+    gap: 48px;
+  }
+  .collage-tall {
+    height: 260px;
+  }
+  .collage-top {
+    height: 200px;
+  }
+  .collage-bottom {
+    height: 110px;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-inner {
+    grid-template-columns: 1fr;
+  }
+  .about-collage {
+    gap: 12px;
+  }
+  .about-collage .collage-stack {
+    gap: 12px;
+  }
+  .collage-tall {
+    height: 220px;
+    margin-top: 24px;
+  }
+  .collage-top {
+    height: 150px;
+  }
+  .collage-bottom {
+    height: 90px;
+  }
+  .about-leaf {
+    right: 0;
+  }
+  .about-burst {
+    left: -12px;
+    width: 60px;
+  }
+  .about-grid-deco {
+    display: none;
+  }
+}

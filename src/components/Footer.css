@@ -1,0 +1,82 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--footer);
+  color: #ffffff;
+  padding: 64px 0 28px;
+}
+
+/* Faint dotted network texture, as in the template */
+.footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 25% 0 25%;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.18) 1.2px,
+    transparent 1.2px
+  );
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 70%);
+  pointer-events: none;
+}
+
+.footer-inner {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-logo img {
+  height: 28px;
+  width: auto;
+  margin-bottom: 20px;
+}
+
+.footer-brand p {
+  max-width: 400px;
+  font-size: 0.88rem;
+  line-height: 1.8;
+  opacity: 0.92;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-bottom: 14px;
+}
+
+.footer-links a,
+.footer-email {
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.footer-links a:hover,
+.footer-email:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-email {
+  opacity: 0.92;
+}
+
+.footer-bottom {
+  position: relative;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+
+@media (max-width: 767px) {
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

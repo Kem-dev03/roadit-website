@@ -1,0 +1,179 @@
+/* ---------- Theme tokens ---------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --bg-soft: #f7f8f9;
+  --surface: #ffffff;
+  --text: #16181d;
+  --text-2: #4b5563;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --input-line: #d1d5db;
+  --accent: #10b981;
+  --accent-text: #16a34a;
+  --graphite: #16181d;
+  --panel: #2d2d2d;
+  --card-active: #2d2d2d;
+  --pill-active: #2d2d2d;
+  --pill-active-text: #ffffff;
+  --footer: #16a34a;
+  --blue: #0ea5e9;
+  --nav-bg: #ffffff;
+  --shadow: 0 12px 32px rgba(22, 24, 29, 0.12);
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1115;
+  --bg-soft: #14171c;
+  --surface: #1a1d23;
+  --text: #f3f4f6;
+  --text-2: #b6bcc6;
+  --muted: #8b93a0;
+  --line: #262a31;
+  --input-line: #3a3f47;
+  --accent: #10b981;
+  --accent-text: #34d399;
+  --graphite: #0b0d10;
+  --panel: #1d2026;
+  --card-active: #2a2f37;
+  --pill-active: #f3f4f6;
+  --pill-active-text: #16181d;
+  --footer: #0f7a4f;
+  --blue: #38bdf8;
+  --nav-bg: #1a1d23;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --danger: #f87171;
+  --danger-bg: rgba(248, 113, 113, 0.08);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  /* Plus Jakarta Sans has no basic Cyrillic; Manrope covers Russian letters. */
+  font-family: "Plus Jakarta Sans", "Manrope", system-ui, sans-serif;
+  font-optical-sizing: auto;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Layout ---------- */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.section {
+  position: relative;
+  width: 100%;
+  padding: 96px 0;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--accent-text);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Decorative SVG accents never take clicks */
+.deco {
+  position: absolute;
+  pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+  .section {
+    padding: 80px 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding: 0 20px;
+  }
+  .section {
+    padding: 64px 0;
+  }
+  .section-title {
+    font-size: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
