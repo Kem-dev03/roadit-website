@@ -29,11 +29,47 @@ export const translations = {
       title: "Projects",
       subtitle: "The kind of work we take on.",
       cta: "Discuss a similar project",
+      showDetails: "Show details",
+      hideDetails: "Hide details",
       items: {
         backend: "APIs, queues and databases built to grow with you",
         frontend: "Fast, responsive interfaces for complex products",
         integrations: "Payment gateways, CRMs and data pipelines, connected",
         cloud: "Reliable infrastructure and delivery workflows",
+      },
+      details: {
+        backend: {
+          text: "The server side of your product: clean APIs, background jobs and data models that stay fast as traffic and features grow.",
+          points: [
+            "APIs in PHP, Laravel and Symfony",
+            "Queues, jobs and scheduled tasks",
+            "Database design and performance tuning",
+          ],
+        },
+        frontend: {
+          text: "Interfaces built with Vue or React and TypeScript, designed to load fast and stay easy to use on any screen.",
+          points: [
+            "Responsive layouts for every device",
+            "Component-based UI that is easy to extend",
+            "Accessible, performance-focused builds",
+          ],
+        },
+        integrations: {
+          text: "We connect your product to the services it depends on and keep data flowing reliably between them.",
+          points: [
+            "Payment gateway integrations",
+            "CRM and third-party API connections",
+            "Data pipelines and synchronisation",
+          ],
+        },
+        cloud: {
+          text: "Containerised environments and automated delivery, so new releases reach your users safely and predictably.",
+          points: [
+            "Docker-based environments",
+            "CI/CD pipelines with automated checks",
+            "Monitoring and smooth releases",
+          ],
+        },
       },
     },
     services: {

@@ -20,6 +20,8 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
+  /* An open card grows on its own; its neighbours keep their height. */
+  align-items: start;
 }
 
 .project-card {
@@ -91,7 +93,6 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   gap: 16px;
   padding: 4px 16px 16px;
 }
@@ -102,15 +103,93 @@
   line-height: 1.4;
 }
 
+/* Details accordion: rows animate from 0fr to 1fr so the panel
+   slides open to its natural height, and fades in as it goes. */
+.project-details {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  margin-top: -16px;
+  transition:
+    grid-template-rows 0.35s ease,
+    opacity 0.25s ease,
+    margin-top 0.35s ease;
+}
+
+.project-card.is-open .project-details {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 0;
+}
+
+.project-details-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.project-details p {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  opacity: 0.8;
+}
+
+.project-details ul {
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.project-details li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.project-details li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.project-cta {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--accent);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .project-arrow {
   display: inline-grid;
   place-items: center;
   width: 32px;
   height: 32px;
+  border: 0;
   border-radius: 50%;
   background: var(--card-active);
   color: #ffffff;
-  transition: background-color 0.3s ease;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    transform 0.35s ease;
+}
+
+.project-arrow:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Arrow turns up while the details are open: click again to hide. */
+.project-card.is-open .project-arrow {
+  transform: rotate(-90deg);
 }
 
 [data-theme="dark"] .project-card:not(.is-active) .project-arrow {
