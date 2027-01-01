@@ -115,7 +115,6 @@ export const translations = {
       errorTitle: "Message not sent.",
       errorNetwork:
         "Network error. Please check your connection and try again.",
-      errorConfig: "The contact form isn't configured yet.",
       errorGeneric: "Something went wrong on our side.",
       errorDirect: "You can also write to us directly at",
       locationLabel: "Location",

@@ -10,9 +10,10 @@ const TOPICS = [...Services.map((s) => s.id), "other"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const EMPTY = { name: "", email: "", message: "", botcheck: "" };
 
-// Web3Forms delivers submissions to the inbox tied to this access key.
-const WEB3FORMS_URL = "https://api.web3forms.com/submit";
-const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
+// FormSubmit delivers each submission straight to Company.email; no key
+// needed. The very first submission sends that inbox a one-time
+// "Activate form" email, and delivery starts once it is confirmed.
+const FORM_URL = `https://formsubmit.co/ajax/${Company.email}`;
 
 // Errors are stored per field; their text comes from the copy file.
 const validate = (values) => {
@@ -27,15 +28,15 @@ const topicLabel = (id) =>
   id === "other" ? en.contact.otherTopic : en.services.items[id].title;
 
 const sendInquiry = async (topic, values) => {
-  if (!ACCESS_KEY) throw Object.assign(new Error("config"), { code: "config" });
-  const res = await fetch(WEB3FORMS_URL, {
+  const res = await fetch(FORM_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
-      access_key: ACCESS_KEY,
-      subject: `${Company.inquirySubject}: ${topicLabel(topic)}`,
-      from_name: `${Company.name} website`,
-      botcheck: values.botcheck,
+      _subject: `${Company.inquirySubject}: ${topicLabel(topic)}`,
+      _template: "table",
+      _captcha: "false",
+      // Honeypot: FormSubmit drops submissions where this is filled in.
+      _honey: values.botcheck,
       Topic: topicLabel(topic),
       name: values.name.trim(),
       email: values.email.trim(),
@@ -43,7 +44,8 @@ const sendInquiry = async (topic, values) => {
     }),
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok || !data.success) {
+  // FormSubmit answers with success as the string "true" or "false".
+  if (!res.ok || String(data.success) !== "true") {
     throw Object.assign(new Error(data.message || "generic"), {
       code: "generic",
     });
@@ -144,7 +146,6 @@ const Contact = () => {
 
   const errorText = {
     network: c.errorNetwork,
-    config: c.errorConfig,
     generic: c.errorGeneric,
   }[errorCode];
   const submitLabel = status === "error" ? c.retry : c.submit;
