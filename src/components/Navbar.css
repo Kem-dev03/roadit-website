@@ -85,12 +85,16 @@
   background: #0ea271;
 }
 
-.nav-cta:hover svg {
+.nav-cta:hover .nav-cta-arrow {
   transform: translate(2px, -2px);
 }
 
-.nav-cta svg {
+.nav-cta-arrow {
   transition: transform 0.2s ease;
+}
+
+.nav-cta-mail {
+  display: none;
 }
 
 .nav-cta:focus-visible {
@@ -171,9 +175,27 @@
     display: inline-grid;
   }
 
+  /* Phones & tablets: a square envelope button, same size as the
+     theme toggle. The text stays for screen readers. */
   .nav-cta {
-    padding: 0 14px;
-    font-size: 0.85rem;
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 12px;
+  }
+  .nav-cta-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .nav-cta-arrow {
+    display: none;
+  }
+  .nav-cta-mail {
+    display: block;
   }
 
   .nav-links {
@@ -226,25 +248,7 @@
     height: 36px;
   }
   .nav-cta {
-    height: 36px;
-    padding: 0 12px;
-    gap: 6px;
-  }
-}
-
-/* Very narrow phones: keep just the arrow so the header never overflows */
-@media (max-width: 330px) {
-  .nav-cta {
     width: 36px;
-    padding: 0;
-    justify-content: center;
-  }
-  .nav-cta-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    height: 36px;
   }
 }

@@ -14,6 +14,7 @@ export const translations = {
       toLight: "Switch to light mode",
       toDark: "Switch to dark mode",
       cta: "Let's talk",
+      ctaTitle: "Email us",
     },
     hero: {
       tag: "Prague-based • Working everywhere",
