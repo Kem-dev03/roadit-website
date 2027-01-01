@@ -118,7 +118,6 @@ export const translations = {
       errorConfig: "The contact form isn't configured yet.",
       errorGeneric: "Something went wrong on our side.",
       errorDirect: "You can also write to us directly at",
-      emailLabel: "Email",
       locationLabel: "Location",
       location: "Prague, Czech Republic",
       locationNote: "Working remotely, worldwide",

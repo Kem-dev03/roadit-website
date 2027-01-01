@@ -213,10 +213,6 @@
   word-break: break-word;
 }
 
-a.info-value:hover {
-  color: var(--accent);
-}
-
 .info-note {
   font-size: 0.9rem;
   color: var(--text-2);

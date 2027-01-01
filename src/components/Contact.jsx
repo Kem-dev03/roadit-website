@@ -286,12 +286,6 @@ const Contact = () => {
                   />
                 </svg>
                 <div>
-                  <p className="info-label">{c.emailLabel}</p>
-                  <a href={`mailto:${Company.email}`} className="info-value">
-                    {Company.email}
-                  </a>
-                </div>
-                <div>
                   <p className="info-label">{c.locationLabel}</p>
                   <p className="info-value">{c.location}</p>
                   <p className="info-note">{c.locationNote}</p>
