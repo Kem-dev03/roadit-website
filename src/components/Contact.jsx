@@ -4,6 +4,8 @@ import { Company, Services } from "../data/roaditdata";
 import { useI18n } from "../i18n/context";
 import { translations } from "../i18n/translations";
 
+const en = translations.en;
+
 const TOPICS = [...Services.map((s) => s.id), "other"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const EMPTY = { name: "", email: "", message: "", botcheck: "" };
@@ -12,7 +14,7 @@ const EMPTY = { name: "", email: "", message: "", botcheck: "" };
 const WEB3FORMS_URL = "https://api.web3forms.com/submit";
 const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 
-// Errors are stored per field and translated at render time.
+// Errors are stored per field; their text comes from the copy file.
 const validate = (values) => {
   const errors = {};
   if (values.name.trim().length < 2) errors.name = true;
@@ -21,26 +23,20 @@ const validate = (values) => {
   return errors;
 };
 
-const topicLabel = (id, lang) => {
-  const copy = translations[lang];
-  return id === "other"
-    ? copy.contact.otherTopic
-    : copy.services.items[id].title;
-};
+const topicLabel = (id) =>
+  id === "other" ? en.contact.otherTopic : en.services.items[id].title;
 
-// The inquiry email is written in English for the RoadIT team.
-const sendInquiry = async (topic, values, lang) => {
+const sendInquiry = async (topic, values) => {
   if (!ACCESS_KEY) throw Object.assign(new Error("config"), { code: "config" });
   const res = await fetch(WEB3FORMS_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: JSON.stringify({
       access_key: ACCESS_KEY,
-      subject: `${Company.inquirySubject}: ${topicLabel(topic, "en")}`,
+      subject: `${Company.inquirySubject}: ${topicLabel(topic)}`,
       from_name: `${Company.name} website`,
       botcheck: values.botcheck,
-      Topic: topicLabel(topic, "en"),
-      Language: lang.toUpperCase(),
+      Topic: topicLabel(topic),
       name: values.name.trim(),
       email: values.email.trim(),
       message: values.message.trim(),
@@ -71,7 +67,7 @@ const LongArrow = () => (
 );
 
 const Contact = () => {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const c = t.contact;
 
   const [topic, setTopic] = useState(TOPICS[0]);
@@ -105,7 +101,7 @@ const Contact = () => {
     }
     setStatus("sending");
     try {
-      await sendInquiry(topic, values, lang);
+      await sendInquiry(topic, values);
       setStatus("sent");
     } catch (err) {
       setErrorCode(
@@ -229,7 +225,7 @@ const Contact = () => {
                     checked={topic === id}
                     onChange={() => setTopic(id)}
                   />
-                  {topicLabel(id, lang)}
+                  {topicLabel(id)}
                 </label>
               ))}
             </fieldset>

@@ -63,39 +63,6 @@
   gap: 8px;
 }
 
-/* Language switch */
-.lang-switch {
-  display: flex;
-  align-items: center;
-  padding: 3px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-}
-
-.lang-switch button {
-  min-width: 34px;
-  height: 30px;
-  padding: 0 8px;
-  border: none;
-  border-radius: 999px;
-  background: transparent;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--muted);
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.lang-switch button:hover {
-  color: var(--text);
-}
-
-.lang-switch button.is-active {
-  background: var(--accent);
-  color: #ffffff;
-}
-
 /* Icon buttons (theme, burger) */
 .icon-btn {
   display: inline-grid;
@@ -213,10 +180,6 @@
   }
   .nav-actions {
     gap: 6px;
-  }
-  .lang-switch button {
-    min-width: 28px;
-    padding: 0 5px;
   }
   .icon-btn {
     width: 36px;

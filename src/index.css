@@ -92,8 +92,7 @@ html {
 }
 
 body {
-  /* Plus Jakarta Sans has no basic Cyrillic; Manrope covers Russian letters. */
-  font-family: "Plus Jakarta Sans", "Manrope", system-ui, sans-serif;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   font-optical-sizing: auto;
   background: var(--bg);
   color: var(--text);

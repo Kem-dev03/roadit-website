@@ -4,7 +4,6 @@ import { NavLinks } from "../data/roaditdata";
 import { useI18n } from "../i18n/context";
 import logo from "../assets/logo/roadit-dark.png";
 import logoLight from "../assets/logo/roadit-light.png";
-import LanguageSwitch from "./ui/LanguageSwitch";
 import ThemeToggle from "./ui/ThemeToggle";
 
 const Navbar = () => {
@@ -83,7 +82,6 @@ const Navbar = () => {
         </nav>
 
         <div className="nav-actions">
-          <LanguageSwitch />
           <ThemeToggle />
           <button
             type="button"
