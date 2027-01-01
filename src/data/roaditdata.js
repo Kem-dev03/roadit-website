@@ -19,6 +19,11 @@ export const Company = {
   inquirySubject: "RoadIT project inquiry",
 };
 
+// Opens a new email to RoadIT in the visitor's mail app.
+export const mailtoHref = `mailto:${Company.email}?subject=${encodeURIComponent(
+  Company.inquirySubject,
+)}`;
+
 export const TechStack = [
   "Laravel",
   "Symfony",

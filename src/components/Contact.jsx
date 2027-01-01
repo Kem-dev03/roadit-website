@@ -1,154 +1,28 @@
-import { useState } from "react";
 import "./Contact.css";
-import { Company, Services } from "../data/roaditdata";
+import { mailtoHref } from "../data/roaditdata";
 import { useI18n } from "../i18n/context";
-import { translations } from "../i18n/translations";
 
-const en = translations.en;
-
-const TOPICS = [...Services.map((s) => s.id), "other"];
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const EMPTY = { name: "", email: "", message: "", botcheck: "" };
-
-// FormSubmit delivers each submission straight to Company.email; no key
-// needed. The very first submission sends that inbox a one-time
-// "Activate form" email, and delivery starts once it is confirmed.
-const FORM_URL = `https://formsubmit.co/ajax/${Company.email}`;
-
-// Errors are stored per field; their text comes from the copy file.
-const validate = (values) => {
-  const errors = {};
-  if (values.name.trim().length < 2) errors.name = true;
-  if (!EMAIL_RE.test(values.email.trim())) errors.email = true;
-  if (values.message.trim().length < 20) errors.message = true;
-  return errors;
-};
-
-const topicLabel = (id) =>
-  id === "other" ? en.contact.otherTopic : en.services.items[id].title;
-
-const sendInquiry = async (topic, values) => {
-  const res = await fetch(FORM_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({
-      _subject: `${Company.inquirySubject}: ${topicLabel(topic)}`,
-      _template: "table",
-      _captcha: "false",
-      // Honeypot: FormSubmit drops submissions where this is filled in.
-      _honey: values.botcheck,
-      Topic: topicLabel(topic),
-      name: values.name.trim(),
-      email: values.email.trim(),
-      message: values.message.trim(),
-    }),
-  });
-  const data = await res.json().catch(() => ({}));
-  // FormSubmit answers with success as the string "true" or "false".
-  if (!res.ok || String(data.success) !== "true") {
-    throw Object.assign(new Error(data.message || "generic"), {
-      code: "generic",
-    });
-  }
-};
-
-const LongArrow = () => (
+const ArrowUpRight = () => (
   <svg
-    width="34"
-    height="14"
-    viewBox="0 0 34 14"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="1.8"
+    strokeWidth="2.2"
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
   >
-    <path d="M1 10 L31 4 M25 1.5 L31 4 L27 9" />
+    <path d="M7 17 17 7M9 7h8v8" />
   </svg>
 );
 
+// No form: the button opens a new email to RoadIT in the visitor's
+// own mail app, the same way roadit.eu works.
 const Contact = () => {
   const { t } = useI18n();
   const c = t.contact;
-
-  const [topic, setTopic] = useState(TOPICS[0]);
-  const [values, setValues] = useState(EMPTY);
-  const [errors, setErrors] = useState({});
-  const [touched, setTouched] = useState({});
-  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
-  const [errorCode, setErrorCode] = useState("");
-
-  const onChange = (e) => {
-    const next = { ...values, [e.target.name]: e.target.value };
-    setValues(next);
-    if (touched[e.target.name]) setErrors(validate(next));
-  };
-
-  const onBlur = (e) => {
-    setTouched((prev) => ({ ...prev, [e.target.name]: true }));
-    setErrors(validate(values));
-  };
-
-  const onSubmit = async (e) => {
-    e.preventDefault();
-    if (status === "sending") return;
-    const found = validate(values);
-    setErrors(found);
-    setTouched({ name: true, email: true, message: true });
-    const first = Object.keys(found)[0];
-    if (first) {
-      e.currentTarget.querySelector(`[name="${first}"]`)?.focus();
-      return;
-    }
-    setStatus("sending");
-    try {
-      await sendInquiry(topic, values);
-      setStatus("sent");
-    } catch (err) {
-      setErrorCode(
-        err instanceof TypeError ? "network" : err.code || "generic",
-      );
-      setStatus("error");
-    }
-  };
-
-  const reset = () => {
-    setValues(EMPTY);
-    setErrors({});
-    setTouched({});
-    setStatus("idle");
-  };
-
-  const field = (name, { as: Tag = "input", ...rest }) => {
-    const invalid = Boolean(touched[name] && errors[name]);
-    return (
-      <div className={`field ${invalid ? "is-invalid" : ""}`}>
-        <label htmlFor={`contact-${name}`}>{c.fields[name]}</label>
-        <Tag
-          id={`contact-${name}`}
-          name={name}
-          value={values[name]}
-          onChange={onChange}
-          onBlur={onBlur}
-          aria-invalid={invalid}
-          aria-describedby={invalid ? `contact-${name}-error` : undefined}
-          {...rest}
-        />
-        {invalid && (
-          <p id={`contact-${name}-error`} className="field-error">
-            {c.errors[name]}
-          </p>
-        )}
-      </div>
-    );
-  };
-
-  const errorText = {
-    network: c.errorNetwork,
-    generic: c.errorGeneric,
-  }[errorCode];
-  const submitLabel = status === "error" ? c.retry : c.submit;
 
   return (
     <section id="contact" className="section contact">
@@ -177,142 +51,67 @@ const Contact = () => {
         <h2 className="section-title">{c.title}</h2>
         <p className="contact-subtitle">{c.subtitle}</p>
 
-        {status === "sent" ? (
-          <div className="contact-success" role="status">
-            <span className="success-icon" aria-hidden="true">
-              ✓
-            </span>
-            <h3>{c.successTitle}</h3>
-            <p>{c.successText.replace("{email}", values.email.trim())}</p>
-            <button type="button" className="pill" onClick={reset}>
-              {c.again}
-            </button>
+        <div className="contact-grid">
+          <div className="contact-main">
+            <p className="contact-lead">{c.lead}</p>
+            <a href={mailtoHref} className="contact-cta">
+              {c.cta}
+              <ArrowUpRight />
+            </a>
           </div>
-        ) : (
-          <form
-            className="contact-form"
-            onSubmit={onSubmit}
-            noValidate
-            aria-busy={status === "sending"}
-          >
-            {/* Honeypot: hidden from people, bots fill it in */}
-            <input
-              type="checkbox"
-              name="botcheck"
-              className="sr-only"
-              tabIndex={-1}
-              autoComplete="off"
+
+          <aside className="contact-info">
+            <svg
+              className="deco contact-gridball"
+              viewBox="0 0 100 90"
               aria-hidden="true"
-              checked={Boolean(values.botcheck)}
-              onChange={(e) =>
-                setValues((v) => ({
-                  ...v,
-                  botcheck: e.target.checked ? "on" : "",
-                }))
-              }
-            />
-
-            <fieldset className="topic-pills">
-              <legend className="sr-only">{c.subtitle}</legend>
-              {TOPICS.map((id) => (
-                <label
-                  key={id}
-                  className={`pill ${topic === id ? "is-active" : ""}`}
-                >
-                  <input
-                    type="radio"
-                    name="topic"
-                    value={id}
-                    checked={topic === id}
-                    onChange={() => setTopic(id)}
-                  />
-                  {topicLabel(id)}
-                </label>
-              ))}
-            </fieldset>
-
-            <div className="contact-grid">
-              <div className="contact-fields">
-                {field("name", { type: "text", autoComplete: "name" })}
-                {field("email", { type: "email", autoComplete: "email" })}
-                {field("message", { as: "textarea", rows: 3 })}
-
-                {status === "error" && (
-                  <div className="form-alert" role="alert">
-                    <strong>{c.errorTitle}</strong> {errorText} {c.errorDirect}{" "}
-                    <a href={`mailto:${Company.email}`}>{Company.email}</a>
-                  </div>
-                )}
-
-                <button
-                  type="submit"
-                  className="submit-btn"
-                  disabled={status === "sending"}
-                  aria-label={status === "sending" ? c.sending : submitLabel}
-                  title={submitLabel}
-                >
-                  {status === "sending" ? (
-                    <span className="spinner" aria-hidden="true" />
-                  ) : (
-                    <LongArrow />
-                  )}
-                </button>
-              </div>
-
-              <aside className="contact-info">
-                <svg
-                  className="deco contact-gridball"
-                  viewBox="0 0 100 90"
-                  aria-hidden="true"
-                >
-                  <g
-                    transform="rotate(12 50 50)"
-                    stroke="currentColor"
-                    strokeWidth="1"
-                    fill="none"
-                  >
-                    {[22, 34, 46, 58, 70, 82].map((v) => (
-                      <path key={`h${v}`} d={`M16 ${v} H92`} />
-                    ))}
-                    {[22, 34, 46, 58, 70, 82].map((v) => (
-                      <path key={`v${v}`} d={`M${v} 16 V92`} />
-                    ))}
-                  </g>
-                  <circle
-                    cx="34"
-                    cy="24"
-                    r="16"
-                    fill="var(--accent)"
-                    opacity="0.85"
-                  />
-                </svg>
-                <div>
-                  <p className="info-label">{c.locationLabel}</p>
-                  <p className="info-value">{c.location}</p>
-                  <p className="info-note">{c.locationNote}</p>
-                </div>
-                <svg
-                  className="deco contact-spiral"
-                  viewBox="0 0 80 80"
-                  aria-hidden="true"
-                >
-                  {[36, 29, 22, 15, 8].map((r, i) => (
-                    <ellipse
-                      key={r}
-                      cx={40 + i * 1.5}
-                      cy={40 + i}
-                      rx={r}
-                      ry={r * 0.92}
-                      fill="none"
-                      stroke="var(--accent)"
-                      strokeWidth="1.4"
-                    />
-                  ))}
-                </svg>
-              </aside>
+            >
+              <g
+                transform="rotate(12 50 50)"
+                stroke="currentColor"
+                strokeWidth="1"
+                fill="none"
+              >
+                {[22, 34, 46, 58, 70, 82].map((v) => (
+                  <path key={`h${v}`} d={`M16 ${v} H92`} />
+                ))}
+                {[22, 34, 46, 58, 70, 82].map((v) => (
+                  <path key={`v${v}`} d={`M${v} 16 V92`} />
+                ))}
+              </g>
+              <circle
+                cx="34"
+                cy="24"
+                r="16"
+                fill="var(--accent)"
+                opacity="0.85"
+              />
+            </svg>
+            <div>
+              <p className="info-label">{c.locationLabel}</p>
+              <p className="info-value">{c.location}</p>
+              <p className="info-note">{c.locationNote}</p>
             </div>
-          </form>
-        )}
+            <svg
+              className="deco contact-spiral"
+              viewBox="0 0 80 80"
+              aria-hidden="true"
+            >
+              {[36, 29, 22, 15, 8].map((r, i) => (
+                <ellipse
+                  key={r}
+                  cx={40 + i * 1.5}
+                  cy={40 + i}
+                  rx={r}
+                  ry={r * 0.92}
+                  fill="none"
+                  stroke="var(--accent)"
+                  strokeWidth="1.4"
+                />
+              ))}
+            </svg>
+          </aside>
+        </div>
       </div>
     </section>
   );

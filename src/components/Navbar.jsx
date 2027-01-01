@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "./Navbar.css";
-import { NavLinks } from "../data/roaditdata";
+import { NavLinks, mailtoHref } from "../data/roaditdata";
 import { useI18n } from "../i18n/context";
 import logo from "../assets/logo/roadit-dark.png";
 import logoLight from "../assets/logo/roadit-light.png";
@@ -11,31 +11,6 @@ const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
   const close = () => setOpen(false);
-
-  // "Let's talk": jump to the form and put the cursor in the first field,
-  // so the visitor can start typing straight away.
-  const startTalk = (e) => {
-    const section = document.getElementById("contact");
-    if (!section) return;
-    e.preventDefault();
-    close();
-    section.scrollIntoView({ behavior: "smooth" });
-    history.replaceState(null, "", "#contact");
-    // Focus only once scrolling stops: focusing mid-scroll makes mobile
-    // browsers cut the smooth scroll short. The timer covers browsers
-    // without "scrollend" and the case where no scroll was needed.
-    let done = false;
-    const focusField = () => {
-      if (done) return;
-      done = true;
-      window.removeEventListener("scrollend", focusField);
-      section
-        .querySelector('input[name="name"]')
-        ?.focus({ preventScroll: true });
-    };
-    window.addEventListener("scrollend", focusField);
-    setTimeout(focusField, 1200);
-  };
 
   // Highlight the link of the section that has reached the upper part of the screen.
   useEffect(() => {
@@ -107,7 +82,7 @@ const Navbar = () => {
         </nav>
 
         <div className="nav-actions">
-          <a href="#contact" className="nav-cta" onClick={startTalk}>
+          <a href={mailtoHref} className="nav-cta" onClick={close}>
             <span className="nav-cta-label">{t.nav.cta}</span>
             <svg
               width="14"
