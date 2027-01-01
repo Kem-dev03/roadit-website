@@ -49,6 +49,10 @@
 .project-media {
   position: relative;
   aspect-ratio: 4 / 3;
+  /* Without these a tall photo stretches the box past its aspect ratio
+     once it loads, and the page jumps. */
+  min-height: 0;
+  overflow: hidden;
 }
 
 .project-media img {

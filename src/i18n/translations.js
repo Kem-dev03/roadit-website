@@ -13,6 +13,7 @@ export const translations = {
       closeMenu: "Close menu",
       toLight: "Switch to light mode",
       toDark: "Switch to dark mode",
+      cta: "Let's talk",
     },
     hero: {
       tag: "Prague-based • Working everywhere",

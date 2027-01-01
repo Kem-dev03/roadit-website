@@ -63,6 +63,41 @@
   gap: 8px;
 }
 
+/* Always-visible call to action */
+.nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.nav-cta:hover {
+  background: #0ea271;
+}
+
+.nav-cta:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.nav-cta svg {
+  transition: transform 0.2s ease;
+}
+
+.nav-cta:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 /* Icon buttons (theme, burger) */
 .icon-btn {
   display: inline-grid;
@@ -136,6 +171,11 @@
     display: inline-grid;
   }
 
+  .nav-cta {
+    padding: 0 14px;
+    font-size: 0.85rem;
+  }
+
   .nav-links {
     position: absolute;
     top: calc(100% + 8px);
@@ -184,5 +224,27 @@
   .icon-btn {
     width: 36px;
     height: 36px;
+  }
+  .nav-cta {
+    height: 36px;
+    padding: 0 12px;
+    gap: 6px;
+  }
+}
+
+/* Very narrow phones: keep just the arrow so the header never overflows */
+@media (max-width: 330px) {
+  .nav-cta {
+    width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+  .nav-cta-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
